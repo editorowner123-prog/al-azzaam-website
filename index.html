@@ -1,252 +1,767 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Benteng Huffazh</title>
-<meta name="description" content="Game murajaah hafalan Al-Qur'an PPTQ Al Azzaam">
-<meta name="theme-color" content="#5a1424">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Huffazh">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script>
-/* Penjaga pemuatan: bila game belum tampil dalam 15 detik atau ada kesalahan, tampilkan sebabnya dan tombol muat ulang. */
-(function(){var E=[];
-function tampil(){var l=document.getElementById('load'),s=document.getElementById('loadS');if(!l||l.hidden||!s||document.getElementById('ldR'))return;
-  s.innerHTML='Belum berhasil dimuat.'+(E.length?'<br><span class="lderr">'+E.slice(0,3).map(function(x){return String(x).replace(/</g,'&lt;').slice(0,140)}).join('<br>')+'</span>':'<br><span class="lderr">Koneksi lambat atau berkas belum lengkap.</span>')+'<br><button id="ldR" class="ldb">Muat ulang</button><button id="ldB" class="ldb">Bersihkan salinan &amp; muat ulang</button>';
-  document.getElementById('ldR').onclick=function(){location.reload()};
-  document.getElementById('ldB').onclick=function(){var p=[];if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));Promise.all(p).then(function(){location.reload()},function(){location.reload()})}}
-addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){E.push('Berkas tidak ditemukan: '+String(t.src||t.href).split('/').pop())}else if(e.message){E.push(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')}setTimeout(tampil,2500)},true);
-addEventListener('unhandledrejection',function(e){E.push(String(e.reason&&e.reason.message||e.reason));setTimeout(tampil,2500)});
-setTimeout(tampil,15000);window.__bhErr=E})();
+
+<meta charset="UTF-8">
+<link id="faviconLink" rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Pondok Tahfidz Semarang — PPTQ Al Azzaam | Jawa Tengah</title>
+<meta name="description" content="PPTQ Al Azzaam, pondok tahfidz Semarang di Gunungpati, Jawa Tengah — program SMP Tahfidz, MA Tahfidz, Diniyah, dan pendidikan Al-Qur'an dalam satu pesantren.">
+<link rel="canonical" href="https://pesantrenalazzaam.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pesantrenalazzaam.org/">
+<meta property="og:site_name" content="PPTQ Al Azzaam">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Pondok Tahfidz Semarang — PPTQ Al Azzaam | Jawa Tengah">
+<meta property="og:description" content="PPTQ Al Azzaam, pondok tahfidz Semarang di Gunungpati, Jawa Tengah — program SMP Tahfidz, MA Tahfidz, Diniyah, dan pendidikan Al-Qur'an dalam satu pesantren.">
+<meta property="og:image" content="https://pesantrenalazzaam.org/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pondok Tahfidz Semarang — PPTQ Al Azzaam | Jawa Tengah">
+<meta name="twitter:description" content="PPTQ Al Azzaam, pondok tahfidz Semarang di Gunungpati, Jawa Tengah — program SMP Tahfidz, MA Tahfidz, Diniyah, dan pendidikan Al-Qur'an dalam satu pesantren.">
+<meta name="twitter:image" content="https://pesantrenalazzaam.org/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "PPTQ Al Azzaam",
+  "alternateName": "Pondok Pesantren Tahfidz Qur'an Al Azzaam",
+  "url": "https://pesantrenalazzaam.org/",
+  "logo": "https://pesantrenalazzaam.org/og-image.jpg",
+  "description": "Pondok tahfidz Semarang di Gunungpati, Jawa Tengah, dengan program SMP Tahfidz, MA Tahfidz, Diniyah, dan pendidikan Al-Qur'an.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gunungpati",
+    "addressRegion": "Jawa Tengah",
+    "addressCountry": "ID"
+  }
+}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "PPTQ Al Azzaam",
+ "url": "https://pesantrenalazzaam.org/",
+ "inLanguage": "id"
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="tema.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="shared.css?v=15">
+<style>
+
+:root{--hf:'DM Serif Display',Georgia,serif;}
+/* ===== Hero (desain 13 "Perjalanan") ===== */
+.hero{position:relative;color:var(--on);background:linear-gradient(170deg,var(--pd),var(--p));padding:92px 0 150px;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--on) 14%,transparent) 1.2px,transparent 1.2px);background-size:28px 28px;opacity:.55;}
+.hero.has-photo::before{background:var(--hero-img) center/cover;opacity:.3;mix-blend-mode:luminosity;}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:80px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%);}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center;}
+.hero .ar{font:700 28px 'Amiri',serif;color:var(--al);}
+.hero h1{font-size:clamp(40px,6vw,74px);margin:10px 0 18px;}
+.type{color:var(--a);border-right:3px solid var(--a);padding-right:4px;animation:bl .8s infinite;}
+@keyframes bl{50%{border-color:transparent;}}
+.hero p.lead{opacity:.9;max-width:50ch;font-size:17px;margin:0;}
+.hero .btn-row{margin-top:28px;}
+.card3{background:color-mix(in srgb,var(--on) 8%,transparent);border:1px solid color-mix(in srgb,var(--on) 22%,transparent);border-radius:28px;padding:28px;backdrop-filter:blur(6px);}
+.card3 h3{font-size:26px;color:var(--al);margin-bottom:6px;}
+.card3 label{display:block;font-size:13px;opacity:.85;margin:14px 0 6px;font-weight:700;}
+.card3 select{width:100%;padding:14px;border-radius:14px;border:0;font:700 15px var(--bf);background:#fff;color:#2a1519;}
+.card3 .out{margin-top:16px;background:color-mix(in srgb,var(--on) 12%,transparent);border-radius:16px;padding:16px 18px;height:166px;overflow:hidden;display:flex;flex-direction:column;font-size:14.5px;}
+.card3 .out b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card3 .out .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;}
+.card3 .out a{margin-top:auto!important;}
+.card3 .ppdb-line{min-height:20px;}
+.card3 .out b{display:block;font:400 22px var(--hf);color:var(--al);margin-bottom:4px;}
+.card3 .out a{display:inline-flex;margin-top:8px;font-weight:800;color:var(--a);}
+.card3 .ppdb-line{margin-top:14px;font-size:13.5px;opacity:.92;display:flex;gap:8px;align-items:center;}
+.card3 .ppdb-line::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 35%,transparent);animation:pl 1.6s infinite;}
+@keyframes pl{50%{box-shadow:0 0 0 9px transparent;}}
+@media(max-width:860px){.hero{padding:64px 0 120px;}.hero .wrap{grid-template-columns:1fr;}}
+/* ===== Angka ===== */
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-92px;position:relative;z-index:5;}
+.stat{background:var(--bg);border-radius:26px;padding:26px 28px;box-shadow:0 26px 44px -30px var(--pd);border:1px solid var(--line);transition:transform .3s;display:flex;gap:18px;align-items:center;}
+.stat:hover{transform:translateY(-8px);}
+.stat .i{width:42px;height:42px;color:var(--p);}
+.stat b{font:400 46px var(--hf);color:var(--p);display:block;line-height:1;}
+.stat span{color:var(--mu);font-size:14px;font-weight:700;}
+@media(max-width:760px){.stats .wrap{grid-template-columns:1fr;gap:12px;margin-top:-70px;}.stat{padding:18px 22px;}.stat b{font-size:38px;}}
+section.band{padding:84px 0;}
+section.band.alt{background:var(--bg2);}
+/* ===== Tentang ===== */
+.tentang{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px;align-items:start;}
+.tentang p{color:var(--mu);white-space:pre-line;font-size:17px;margin:0 0 26px;}
+.vm-panel{display:flex;flex-direction:column;gap:18px;}
+.vm-box{background:#fff;border-radius:26px;padding:26px 28px;box-shadow:0 22px 40px -32px var(--p);border:2px solid transparent;transition:.3s;}
+.vm-box:hover{border-color:var(--a);transform:translateX(6px);}
+.vm-box h3{font-size:28px;color:var(--pd);margin-bottom:10px;display:flex;gap:12px;align-items:center;}
+.vm-box h3 .i{color:var(--a);width:26px;height:26px;}
+.vm-box ol{padding-left:20px;color:var(--mu);font-size:15px;margin:0;}
+.vm-box li{margin-bottom:6px;}
+@media(max-width:860px){.tentang{grid-template-columns:1fr;gap:30px;}}
+/* ===== Perjalanan (garis menyala saat digulir) ===== */
+.jr{position:relative;margin-top:44px;padding-left:84px;max-width:860px;}
+.jr::before{content:"";position:absolute;left:29px;top:0;bottom:0;width:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:4px;}
+.jf{position:absolute;left:29px;top:0;width:4px;background:linear-gradient(var(--a),var(--p));border-radius:4px;height:0;}
+.stp{position:relative;margin-bottom:30px;background:#fff;border-radius:26px;padding:26px 30px;border:2px solid transparent;opacity:.5;transform:translateX(-10px);transition:.5s;}
+.stp.on{opacity:1;transform:none;border-color:var(--a);box-shadow:0 26px 42px -30px var(--p);}
+.stp .dot{position:absolute;left:-70px;top:22px;width:60px;height:60px;border-radius:50%;background:#fff;border:4px solid color-mix(in srgb,var(--ink) 14%,transparent);display:grid;place-items:center;font:400 26px var(--hf);color:var(--mu);transition:.5s;}
+.stp.on .dot{background:var(--p);border-color:var(--a);color:var(--on);transform:scale(1.12);box-shadow:0 0 0 8px color-mix(in srgb,var(--a) 30%,transparent);}
+.stp .tg{display:inline-block;background:var(--al);color:var(--p);font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px;margin-bottom:8px;}
+.stp h3{font-size:30px;color:var(--pd);}
+.stp p{color:var(--mu);margin:8px 0 0;}
+.stp .btn-outline-mini{margin-top:14px;}
+@media(max-width:600px){.jr{padding-left:62px;}.stp{padding:20px;}.stp .dot{left:-60px;width:50px;height:50px;font-size:22px;}.jr::before,.jf{left:23px;}}
+/* ===== Layanan ===== */
+.layanan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:38px;}
+.lay-card{background:#fff;border-radius:28px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;border:2px solid transparent;transition:transform .3s,border-color .3s,box-shadow .3s;box-shadow:0 22px 40px -34px var(--p);}
+.lay-card:hover{transform:translateY(-8px);border-color:var(--a);box-shadow:0 34px 48px -30px var(--p);}
+.lay-card .ic{width:60px;height:60px;border-radius:20px;background:var(--p);color:var(--on);display:grid;place-items:center;}
+.lay-card .ic .i{width:28px;height:28px;}
+.lay-card h3{font-size:26px;color:var(--pd);}
+.lay-card p{color:var(--mu);font-size:15px;margin:0;}
+.lay-card .go{margin-top:auto;padding-top:6px;font-weight:800;font-size:14px;display:inline-flex;gap:8px;align-items:center;color:var(--p);}
+@media(max-width:900px){.layanan{grid-template-columns:1fr;}}
+/* ===== Berita ===== */
+.berita-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;}
+.bk{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;box-shadow:0 22px 40px -34px var(--p);}
+.bk:hover{transform:translateY(-8px);box-shadow:0 34px 48px -30px var(--p);}
+.bk .th{aspect-ratio:16/10;background:linear-gradient(135deg,var(--p),var(--pd));overflow:hidden;display:grid;place-items:center;color:var(--al);}
+.bk .th img{width:100%;height:100%;object-fit:cover;transition:transform .7s;}
+.bk:hover .th img{transform:scale(1.08);}
+.bk .th .i{width:48px;height:48px;opacity:.6;}
+.bk .bd{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;}
+.bk .kt{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p);}
+.bk h3{font-size:24px;color:var(--pd);line-height:1.15;}
+.bk .tg{font-size:13.5px;color:var(--mu);}
+.more-row{text-align:center;margin-top:34px;}
+@media(max-width:900px){.berita-grid{grid-template-columns:1fr;}}
+/* ===== Galeri ===== */
+.gs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:34px;}
+.gs a{aspect-ratio:1;border-radius:24px;overflow:hidden;position:relative;display:block;background:var(--bg2);transition:transform .4s;}
+.gs a:nth-child(2n){border-radius:50%;}
+.gs a:nth-child(3n){border-radius:34px 8px;}
+.gs a:hover{transform:scale(1.08) rotate(-3deg);z-index:2;}
+.gs img{width:100%;height:100%;object-fit:cover;}
+@media(max-width:800px){.gs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* ===== CTA ===== */
+.qs{background:linear-gradient(160deg,var(--pd),var(--p));color:var(--on);border-radius:36px;padding:60px 40px;text-align:center;position:relative;overflow:hidden;}
+.qs::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-160px;background:radial-gradient(circle,color-mix(in srgb,var(--a) 45%,transparent),transparent 65%);}
+.qs h2{font-size:clamp(30px,4.2vw,54px);position:relative;}
+.qs p{opacity:.9;max-width:50ch;margin:14px auto 26px;position:relative;}
+.qs .btn{position:relative;}
+
+.tst-sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 26px;color:var(--mu);font-weight:600;}
+.tst-sum b{font-size:44px;color:var(--pd);font-family:var(--f-d,serif);line-height:1;}
+.stars{color:#f5a623;letter-spacing:2px;font-size:18px;white-space:nowrap;}
+.stars i{font-style:normal;color:color-mix(in srgb,var(--mu) 40%,transparent);}
+.tst-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;}
+.tst{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 22px 40px -34px var(--p);transition:transform .3s,box-shadow .3s;}
+.tst:hover{transform:translateY(-4px);}
+.tst p{margin:0;color:var(--ink);line-height:1.65;font-size:15px;max-height:11.6em;overflow-y:auto;padding-right:6px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--a) transparent;white-space:pre-line;}
+.tst p::-webkit-scrollbar{width:5px}.tst p::-webkit-scrollbar-thumb{background:var(--a);border-radius:5px}
+.tst .who{display:flex;align-items:center;gap:11px;margin-top:auto;}
+.tst .av{width:42px;height:42px;border-radius:50%;background:var(--p);color:var(--on);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none;}
+.tst .av img{width:100%;height:100%;object-fit:cover;}
+.tst .who b{display:block;color:var(--pd);font-size:14.5px;}.tst .who span{font-size:12.5px;color:var(--mu);}
+.tst-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px;color:var(--mu);font-size:13px;}
+
+.tst-cta{margin-top:30px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px dashed var(--a);border-radius:20px;padding:20px 24px;}
+.tst-cta b{display:block;color:var(--pd);font-size:17px}.tst-cta span{color:var(--mu);font-size:14px}
+.tst .md{margin:-6px -6px 0;border-radius:14px;overflow:hidden;background:#000;}
+.tst .md img,.tst .md video{width:100%;max-height:260px;object-fit:cover;display:block;}
+.tst .rl{font-size:12px;color:var(--mu);}
+.tm{position:fixed;inset:0;z-index:300;background:rgba(20,5,10,.66);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow:auto;}
+.tm[hidden]{display:none}
+.tf{position:relative;background:var(--bg);border-radius:22px;padding:28px;width:min(520px,100%);max-height:94vh;overflow:auto;display:grid;gap:14px;box-shadow:0 30px 80px -20px #000;}
+.tf h3{margin:0;font-size:26px;color:var(--pd)}.tf .tn{margin:-6px 0 0;color:var(--mu);font-size:14px}
+.tf label,.tf .fld{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--pd)}
+.tf input:not([type=checkbox]),.tf select,.tf textarea{font:inherit;font-weight:500;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.tf input:focus,.tf select:focus,.tf textarea:focus{outline:2px solid var(--a);border-color:var(--a)}
+.tf small{font-weight:500;color:var(--mu)}
+.tf .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--mu);line-height:1.5}.tf .ck input{margin-top:3px}
+.tx{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg2);color:var(--pd);display:grid;place-items:center;cursor:pointer}
+.rate{display:flex;gap:4px}.rate button{border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:color-mix(in srgb,var(--mu) 40%,transparent);padding:0 2px;transition:transform .15s}
+.rate button.on{color:#f5a623}.rate button:hover{transform:scale(1.15)}
+.tmsg{font-size:14px;font-weight:600;min-height:0}.tmsg.err{color:#b3261e}.tmsg.ok{color:#1b7a3d}
+
+.stp .dot b{font:800 13px var(--hf,sans-serif);letter-spacing:-.02em;}
+.stp .tgs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.stp .tgs .tg{margin:0}.stp .tg.jm{background:var(--p);color:var(--on)}
+.kf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+.kfi{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2);}
+.kfi img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}.kfi:hover img{transform:scale(1.1)}
+.kfi .more{position:absolute;inset:0;background:rgba(20,5,10,.6);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;}
+.kgl{position:fixed;inset:0;z-index:400;background:rgba(8,2,4,.94);display:none;align-items:center;justify-content:center;}
+.kgl.open{display:flex}.kgl img{max-width:min(92vw,1100px);max-height:82vh;border-radius:12px;object-fit:contain;}
+.kgl .kc{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:14px;}
+.kgl .kx,.kgl .kn{position:absolute;border:1.5px solid var(--a);background:rgba(4,0,2,.6);color:var(--a);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;font-size:28px;line-height:1;}
+.kgl .kx{right:18px;top:18px}.kgl .kp{left:16px}.kgl .kq{right:16px}.kgl .kx .i{width:20px;height:20px}
+@media(max-width:600px){.kf{grid-template-columns:repeat(2,1fr)}.stp .dot b{font-size:11.5px}}
+
+/* Layanan informasi: versi ringkas, menempel di bawah "Tentang kami" */
+.lay-s{padding-top:0!important;padding-bottom:34px!important;}
+.lay-s .eb{font-size:11.5px}
+.lay-t{font-size:clamp(20px,2.4vw,26px);color:var(--pd);margin:4px 0 0;font-weight:800;}
+.lay-s .layanan{margin-top:16px;gap:14px;}
+.lay-s .lay-card{align-content:center;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:16px 18px;border-radius:18px;box-shadow:0 14px 26px -24px var(--p);}
+.lay-s .lay-card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -22px var(--p);}
+.lay-s .lay-card .ic{grid-row:1/4;width:44px;height:44px;border-radius:14px;}
+.lay-s .lay-card .ic .i{width:22px;height:22px;}
+.lay-s .lay-card h3{font-size:17px;margin:0;}
+.lay-s .lay-card p{font-size:13px;line-height:1.45;}
+.lay-s .lay-card .go{padding-top:2px;font-size:12.5px;margin-top:0;}
+.lay-s .lay-card .go .i{width:14px;height:14px}
+
+.tst.tl{text-decoration:none;align-items:flex-start;gap:8px;border-style:dashed;border-color:var(--a);}
+.tst.tl .gm{width:44px;height:44px;border-radius:14px;background:var(--p);color:var(--on);display:grid;place-items:center;margin-bottom:4px}.tst.tl .gm .i{width:22px;height:22px}
+.tst.tl b{color:var(--pd);font-size:17px}.tst.tl p{max-height:none;overflow:visible}
+.tst.tl .go{margin-top:auto;font-weight:800;font-size:13.5px;color:var(--p);display:inline-flex;gap:6px;align-items:center}
+.tst.tl:hover{border-color:var(--p)}
+
+.tst-g.slide{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 26px;margin:0 -4px;scrollbar-width:none;}
+.tst-g.slide::-webkit-scrollbar{display:none}
+.tst-g.slide .tst{flex:0 0 min(340px,84vw);scroll-snap-align:start;}
+.tst-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 0;}
+.tst-nav .d{display:flex;gap:7px}.tst-nav .d button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:color-mix(in srgb,var(--p) 25%,transparent);cursor:pointer;transition:.3s}.tst-nav .d button.on{width:26px;background:var(--p)}
+.tst-nav .c{display:flex;gap:8px}.tst-nav .c button{width:44px;height:44px;border-radius:50%;border:2px solid var(--p);background:none;color:var(--p);display:grid;place-items:center;cursor:pointer;transition:.25s}
+.tst-nav .c button:hover{background:var(--p);color:var(--on)}.tst-nav .c button:disabled{opacity:.3;cursor:default;background:none;color:var(--p)}
+.tst-nav .c button:first-child .i{transform:rotate(180deg)}
+
+
+/* Layanan informasi mini (di bawah Misi) */
+.lay-mini{background:color-mix(in srgb,var(--p) 6%,#fff);border-radius:20px;padding:14px 14px 10px;border:1px dashed color-mix(in srgb,var(--a) 80%,transparent);}
+.lay-mini .lm-t{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--p);margin:2px 6px 8px;}
+.lay-mini a{display:flex;align-items:center;gap:11px;padding:8px 8px;border-radius:12px;transition:.25s;}
+.lay-mini a:hover{background:#fff;transform:translateX(4px);box-shadow:0 10px 20px -16px var(--p);}
+.lay-mini .ic{width:32px;height:32px;border-radius:10px;background:var(--p);color:var(--on);display:grid;place-items:center;flex:none;}
+.lay-mini .ic .i{width:16px;height:16px;}
+.lay-mini .lmx{flex:1;min-width:0;line-height:1.25;}.lay-mini b{display:block;font-size:13.5px;color:var(--pd);}.lay-mini small{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lay-mini .ar{width:15px;height:15px;color:var(--p);flex:none;}
+/* Postingan terbaru (geser otomatis) */
+.pt{margin-top:30px;}
+.pt-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.pt-h h4{margin:0;font:400 21px var(--hf);color:var(--pd);}
+.pt-h a{font-size:13px;font-weight:800;color:var(--p);display:inline-flex;gap:5px;align-items:center;}.pt-h a .i{width:14px;height:14px}
+.pt-c{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:var(--pd);box-shadow:0 26px 44px -30px var(--p);}
+.pt-s{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:block;pointer-events:none;color:#fff;}
+.pt-s.on{opacity:1;pointer-events:auto;}
+.pt-s .im{position:absolute;inset:0;background:linear-gradient(135deg,var(--p),var(--pd));}
+.pt-s .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s;}
+.pt-s.on .im img{transform:scale(1.06);}
+.pt-s .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,4,12,.92) 0,rgba(30,4,12,.4) 48%,transparent 78%);}
+.pt-s .ptx{position:absolute;left:0;right:0;bottom:0;padding:20px 24px 50px;}
+.pt-s .cat{display:inline-block;background:var(--al);color:var(--pd);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:99px;}
+.pt-s h5{font:400 clamp(20px,2.1vw,26px)/1.2 var(--hf);margin:9px 0 5px;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pt-s .dt{font-size:12.5px;color:rgba(255,255,255,.82);}
+.pt-d{position:absolute;left:24px;bottom:18px;display:flex;gap:8px;z-index:3;}
+.pt-d button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(255,255,255,.45);padding:0;cursor:pointer;transition:.3s;}.pt-d button.on{width:30px;background:var(--a);}
+.pt-a{position:absolute;right:16px;bottom:10px;display:flex;gap:8px;z-index:3;}
+.pt-a button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--a);background:rgba(20,3,8,.5);color:var(--a);cursor:pointer;font-size:18px;line-height:1;padding:0 0 2px;}
+.pt-a button:hover{background:var(--a);color:var(--pd);}
+
+.ek-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px;margin-top:34px;}
+.ek{text-align:center;display:block;}
+.ek .ek-i{width:132px;height:132px;border-radius:50%;margin:0 auto 12px;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--a),0 18px 30px -18px var(--p);overflow:hidden;background:linear-gradient(135deg,var(--p),var(--pd));display:grid;place-items:center;color:var(--on);font:400 44px var(--hf);transition:transform .3s;}
+.ek:hover .ek-i{transform:translateY(-6px) scale(1.04);}
+.ek-i img{width:100%;height:100%;object-fit:cover;display:block;}
+.ek b{display:block;font:400 19px var(--hf);color:var(--pd);}
+.ek small{display:block;color:var(--mu);font-size:13px;line-height:1.45;margin-top:2px;}
+@media(max-width:760px){
+.ek-g{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:30px -24px 0;padding:6px 24px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.ek-g::-webkit-scrollbar{display:none;}
+.ek{flex:0 0 120px;scroll-snap-align:start;}
+.ek .ek-i{width:104px;height:104px;}
+.ek small{font-size:12px;}}
+
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2b4"/><stop offset="1" stop-color="#8fae78"/></linearGradient>
-  <radialGradient id="gW" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#b79ae0"/><stop offset="1" stop-color="#6a4f9a"/></radialGradient>
-  <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a96cc"/><stop offset="1" stop-color="#4a5488"/></linearGradient>
-  <linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a85a72"/><stop offset="1" stop-color="#5a2438"/></linearGradient>
-  <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c65a6a"/><stop offset="1" stop-color="#963848"/></linearGradient>
-  <symbol id="hero" viewBox="0 0 90 120">
-    <ellipse cx="42" cy="114" rx="30" ry="6" fill="rgba(60,40,30,.18)"/>
-    <rect x="28" y="84" width="12" height="27" rx="6" fill="#5a4038"/><rect x="44" y="84" width="12" height="27" rx="6" fill="#5a4038"/>
-    <rect x="23" y="107" width="18" height="7" rx="3.5" fill="#7a5038"/><rect x="43" y="107" width="18" height="7" rx="3.5" fill="#7a5038"/>
-    <path d="M22 48Q41 38 60 48L66 94Q41 102 16 94Z" fill="url(#gR)"/>
-    <rect x="18" y="68" width="46" height="8" rx="4" fill="#f0c85a"/>
-    <path d="M26 43Q41 52 56 43L54 52Q41 58 28 52Z" fill="#fff6e4"/>
-    <path d="M25 50L58 82" stroke="#9a6a48" stroke-width="4" stroke-linecap="round"/><rect x="49" y="76" width="18" height="14" rx="5" fill="#c08a5a"/>
-    <circle cx="41" cy="27" r="16" fill="#f3c9a0"/>
-    <path d="M25 22Q25 8 41 8Q57 8 57 22L57 25L25 25Z" fill="#33323f"/><rect x="25" y="21" width="32" height="5" rx="2.5" fill="#4a4858"/>
-    <circle cx="48" cy="29" r="2.2" fill="#3a2418"/><circle cx="51" cy="34" r="3" fill="#f6a8a0" opacity=".55"/>
-    <path d="M44 36q3.5 2.5 7 0" stroke="#9a5a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <line x1="80" y1="20" x2="66" y2="114" stroke="#b07a48" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="80" cy="17" r="8" fill="#ffe28a" stroke="#e0aa3a" stroke-width="2"/>
-    <path d="M55 54L70 67" stroke="#b04a5a" stroke-width="11" stroke-linecap="round"/><circle cx="71" cy="68" r="6" fill="#f3c9a0"/>
-  </symbol>
-  <symbol id="m-kasal" viewBox="0 0 120 130">
-    <ellipse cx="60" cy="124" rx="46" ry="7" fill="rgba(60,40,30,.16)"/>
-    <path d="M10 120Q4 58 60 40Q116 58 110 120Q60 128 10 120Z" fill="url(#gK)"/>
-    <ellipse cx="42" cy="62" rx="15" ry="8" fill="rgba(255,255,255,.4)"/>
-    <path d="M36 84q8 7 16 0M68 84q8 7 16 0" stroke="#4a5a38" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <circle cx="34" cy="96" r="6" fill="#f6a8a0" opacity=".45"/><circle cx="86" cy="96" r="6" fill="#f6a8a0" opacity=".45"/>
-    <ellipse cx="60" cy="102" rx="8" ry="5" fill="#5a6a48"/>
-    <path d="M40 46Q58 8 88 30Q74 34 70 46Z" fill="#8ab0e0"/><path d="M48 39l6-8M58 33l6-8M68 29l6-6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="30" r="7" fill="#fff"/>
-    <text x="98" y="24" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="18" fill="#fff" class="float">z</text>
-  </symbol>
-  <symbol id="m-waswas" viewBox="0 0 140 130">
-    <ellipse cx="70" cy="124" rx="32" ry="6" fill="rgba(60,40,30,.16)"/>
-    <path d="M70 70Q34 18 4 58Q26 54 30 76Q42 60 56 82Z" fill="#7a5fb0"/><path d="M70 70Q106 18 136 58Q114 54 110 76Q98 60 84 82Z" fill="#7a5fb0"/>
-    <circle cx="70" cy="78" r="32" fill="url(#gW)"/>
-    <path d="M46 56L42 28L60 50ZM94 56L98 28L80 50Z" fill="#8a6ac0"/>
-    <ellipse cx="58" cy="74" rx="8" ry="10" fill="#fff"/><ellipse cx="82" cy="74" rx="8" ry="10" fill="#fff"/>
-    <circle cx="60" cy="76" r="4.5" fill="#d0405a"/><circle cx="84" cy="76" r="4.5" fill="#d0405a"/>
-    <path d="M60 92q10 7 20 0" stroke="#3a2458" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M63 94l3 5 3-4M71 95l3 4 3-5" fill="#fff"/>
-  </symbol>
-  <symbol id="m-ghaflah" viewBox="0 0 120 130">
-    <ellipse cx="60" cy="124" rx="38" ry="6" fill="rgba(60,40,30,.16)"/>
-    <path d="M60 14Q104 34 106 100Q98 116 88 104Q78 120 68 104Q58 120 48 104Q38 120 28 104Q18 116 14 100Q16 34 60 14Z" fill="url(#gG)"/>
-    <ellipse cx="60" cy="62" rx="25" ry="28" fill="#262a4a"/>
-    <ellipse cx="50" cy="60" rx="6" ry="8" fill="#ffe28a"/><ellipse cx="70" cy="60" rx="6" ry="8" fill="#ffe28a"/>
-    <path d="M30 40Q60 22 90 40" stroke="#a8b2e0" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="m-takabbur" viewBox="0 0 160 160">
-    <ellipse cx="80" cy="154" rx="60" ry="8" fill="rgba(60,40,30,.2)"/>
-    <rect x="44" y="118" width="26" height="34" rx="12" fill="#5a2438"/><rect x="90" y="118" width="26" height="34" rx="12" fill="#5a2438"/>
-    <path d="M22 72Q8 104 22 124" stroke="#7a3450" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M138 72Q152 104 138 124" stroke="#7a3450" stroke-width="20" stroke-linecap="round" fill="none"/>
-    <rect x="28" y="44" width="104" height="90" rx="36" fill="url(#gT)"/>
-    <path d="M44 48Q30 22 40 8Q46 28 60 42ZM116 48Q130 22 120 8Q114 28 100 42Z" fill="#fff3e0"/>
-    <path d="M54 46L58 24L70 38L80 20L90 38L102 24L106 46Z" fill="#f6cf55" stroke="#d09a2a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M52 72l18 6M108 72l-18 6" stroke="#ffd08a" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="64" cy="84" rx="8" ry="6" fill="#fff"/><ellipse cx="96" cy="84" rx="8" ry="6" fill="#fff"/><circle cx="64" cy="85" r="3.5" fill="#c0304a"/><circle cx="96" cy="85" r="3.5" fill="#c0304a"/>
-    <path d="M64 106q16-9 32 0" stroke="#ffb0a0" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14 3h7v7L10 21l-3-3z" fill="#fff"/><path d="M4 16l4 4M3 21l3-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#fff"/></symbol>
-  <symbol id="i-heal" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#5a3510"/></symbol>
-  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f8d45e" stroke="#d6a032" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#e2b444" stroke-width="2"/></symbol>
-  <symbol id="i-troop" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#6aa0e0"/><path d="M12 6v11M8 10h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-masjid" viewBox="0 0 32 32"><path d="M6 28V17h20v11z" fill="#fffaf0"/><path d="M9 17c0-5 3-8 7-10 4 2 7 5 7 10z" fill="#f8d45e"/><path d="M16 3v4" stroke="#f8d45e" stroke-width="2"/><path d="M14 28v-6a2 2 0 0 1 4 0v6z" fill="#c45a68"/><path d="M3 28V12h3v16zM26 28V12h3v16z" fill="#fff3e0"/></symbol>
-</defs></svg>
+<div id="bar"></div>
+<script>
+/* icons.js — ikon buatan sendiri PPTQ Al Azzaam. Dibuat otomatis dari desain-sampel/_src/sprite.svg
+   Pakai: <svg class="i"><use href="#i-nama"/></svg>  atau di JS: ic('nama') */
+(function(){
+  var S = "<svg xmlns=\"http://www.w3.org/2000/svg\" style=\"display:none\" aria-hidden=\"true\">\n<!-- Ikon buatan sendiri PPTQ Al Azzaam. Grid 24px, garis 1.5, ujung bulat. Warna aksen diatur lewat variabel CSS ic2. -->\n<defs>\n  <style>\n    .ic-s{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}\n    .ic-a{fill:var(--ic2,currentColor);fill-opacity:.22;stroke:none}\n    .ic-f{fill:var(--ic2,currentColor);stroke:none}\n  </style>\n</defs>\n\n<symbol id=\"i-quran\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M12 9.5C10 8 7 7.6 3.5 8v11c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V8C17 7.6 14 8 12 9.5z\"/>\n  <path class=\"ic-s\" d=\"M12 9.5C10 8 7 7.6 3.5 8v11c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V8C17 7.6 14 8 12 9.5zM12 9.5v11\"/>\n  <path class=\"ic-f\" d=\"M12 2.2l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z\"/>\n</symbol>\n\n<symbol id=\"i-dome\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M5 20v-6c0-3.9 3.1-7 7-7s7 3.1 7 7v6z\"/>\n  <path class=\"ic-s\" d=\"M5 20v-6c0-3.9 3.1-7 7-7s7 3.1 7 7v6M3 20h18M12 7V5M10 20v-3a2 2 0 0 1 4 0v3\"/>\n  <circle class=\"ic-f\" cx=\"12\" cy=\"3.7\" r=\"1.1\"/>\n</symbol>\n\n<symbol id=\"i-star8\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M6.2 6.2h11.6v11.6H6.2z\"/>\n  <path class=\"ic-s\" d=\"M6.2 6.2h11.6v11.6H6.2zM12 3.8l8.2 8.2-8.2 8.2L3.8 12z\"/>\n  <circle class=\"ic-f\" cx=\"12\" cy=\"12\" r=\"1.7\"/>\n</symbol>\n\n<symbol id=\"i-cap\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M2.5 9.5L12 5l9.5 4.5L12 14z\"/>\n  <path class=\"ic-s\" d=\"M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.8V16c0 1.2 2.5 2.6 5.5 2.6s5.5-1.400 5.5-2.600v-4.200M21.5 9.5v5.200\"/>\n</symbol>\n\n<symbol id=\"i-users\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"9\" cy=\"8.5\" r=\"3\"/>\n  <circle class=\"ic-s\" cx=\"9\" cy=\"8.5\" r=\"3\"/>\n  <path class=\"ic-s\" d=\"M3.500 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M16.500 6.600a2.500 2.500 0 0 1 0 4.800M17 14.300c2.200.5 3.700 2.200 3.700 4.700\"/>\n</symbol>\n\n<symbol id=\"i-calendar\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M3.500 8.500a3 3 0 0 1 3-3.500h11a3 3 0 0 1 3 3.500V10h-17z\"/>\n  <rect class=\"ic-s\" x=\"3.500\" y=\"5\" width=\"17\" height=\"15.500\" rx=\"3\"/>\n  <path class=\"ic-s\" d=\"M3.500 10h17M8 3v3.500M16 3v3.500\"/>\n  <circle class=\"ic-f\" cx=\"8\" cy=\"14.500\" r=\".9\"/><circle class=\"ic-f\" cx=\"12\" cy=\"14.500\" r=\".9\"/><circle class=\"ic-f\" cx=\"16\" cy=\"14.500\" r=\".9\"/><circle class=\"ic-f\" cx=\"8\" cy=\"17.500\" r=\".9\"/><circle class=\"ic-f\" cx=\"12\" cy=\"17.500\" r=\".9\"/>\n</symbol>\n\n<symbol id=\"i-pin\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M12 21s6.500-5.600 6.500-11a6.500 6.500 0 0 0-13 0c0 5.400 6.500 11 6.500 11z\"/>\n  <path class=\"ic-s\" d=\"M12 21s6.500-5.600 6.500-11a6.500 6.500 0 0 0-13 0c0 5.400 6.500 11 6.500 11z\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"10\" r=\"2.400\"/>\n</symbol>\n\n<symbol id=\"i-phone\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M6.500 3.500h3l1.300 4-2 1.300a10 10 0 0 0 4.400 4.400l1.300-2 4 1.300v3a2 2 0 0 1-2.200 2A15 15 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z\"/>\n  <path class=\"ic-s\" d=\"M6.500 3.500h3l1.300 4-2 1.300a10 10 0 0 0 4.400 4.400l1.300-2 4 1.300v3a2 2 0 0 1-2.200 2A15 15 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z\"/>\n</symbol>\n\n<symbol id=\"i-chat\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M4 5.500h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.500 3.500V17H4a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1z\"/>\n  <path class=\"ic-s\" d=\"M4 5.500h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.500 3.500V17H4a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1zM7.500 9.500h9M7.500 12.800H13\"/>\n</symbol>\n\n<symbol id=\"i-play\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path class=\"ic-f\" d=\"M10 8.500v7l6-3.500z\"/>\n</symbol>\n\n<symbol id=\"i-pause\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path class=\"ic-s\" d=\"M10 8.800v6.400M14 8.800v6.400\"/>\n</symbol>\n\n<symbol id=\"i-arrow\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M4.500 12h15M13.500 6l6 6-6 6\"/></symbol>\n<symbol id=\"i-menu\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M4 7h16M4 12h10M4 17h16\"/></symbol>\n<symbol id=\"i-close\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M6 6l12 12M18 6L6 18\"/></symbol>\n\n<symbol id=\"i-donate\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M12 13.500s-4.500-2.700-4.500-6.100A2.600 2.600 0 0 1 12 5.800a2.600 2.600 0 0 1 4.500 1.600c0 3.400-4.500 6.100-4.500 6.100z\"/>\n  <path class=\"ic-s\" d=\"M12 13.500s-4.500-2.700-4.500-6.100A2.600 2.600 0 0 1 12 5.800a2.600 2.600 0 0 1 4.500 1.600c0 3.400-4.500 6.100-4.500 6.100zM3 16.500c2.500 0 3.800 1.500 6 1.500h5a1.300 1.300 0 0 1 0 2.600h-4M14.500 19.200l5-2.300a1.300 1.300 0 0 1 1.200 2.300L14 22H9\"/>\n</symbol>\n\n<symbol id=\"i-trophy\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M7.500 4h9v5a4.500 4.500 0 0 1-9 0z\"/>\n  <path class=\"ic-s\" d=\"M7.500 4h9v5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500v1a3 3 0 0 0 3 3M16.500 6h3v1a3 3 0 0 1-3 3M12 13.500V17M8.500 20h7M9.500 17h5\"/>\n</symbol>\n\n<symbol id=\"i-school\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M5.500 20.500V10L12 5.500l6.500 4.500v10.500z\"/>\n  <path class=\"ic-s\" d=\"M3.500 20.500h17M5.500 20.500V10L12 5.500l6.500 4.500v10.500M10 20.500V16h4v4.500\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"10.800\" r=\"1.500\"/>\n</symbol>\n\n<symbol id=\"i-news\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M4 5.500A1.500 1.500 0 0 1 5.500 4h10A1.500 1.500 0 0 1 17 5.500V20H5.500A1.500 1.500 0 0 1 4 18.500z\"/>\n  <path class=\"ic-s\" d=\"M4 5.500A1.500 1.500 0 0 1 5.500 4h10A1.500 1.500 0 0 1 17 5.500V20H5.500A1.500 1.500 0 0 1 4 18.500zM17 9h2.500a.5.5 0 0 1 .5.5v9a1.500 1.500 0 0 1-3 0M7 8h7M7 11.500h7M7 15h4\"/>\n</symbol>\n\n<symbol id=\"i-image\" viewBox=\"0 0 24 24\">\n  <rect class=\"ic-a\" x=\"3.500\" y=\"5\" width=\"17\" height=\"14\" rx=\"3\"/>\n  <rect class=\"ic-s\" x=\"3.500\" y=\"5\" width=\"17\" height=\"14\" rx=\"3\"/>\n  <circle class=\"ic-f\" cx=\"9\" cy=\"10\" r=\"1.600\"/>\n  <path class=\"ic-s\" d=\"M4 17l4.500-4.500 3.500 3.500 3-3 5 4.500\"/>\n</symbol>\n\n<symbol id=\"i-check\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path class=\"ic-s\" d=\"M8 12.300l2.800 2.800 5.500-5.600\"/>\n</symbol>\n\n<symbol id=\"i-quote\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-f\" d=\"M9.500 7C6.500 7.500 5 9.500 5 12.500V17h4.500v-4.500H7c0-2 1-3 2.500-3.300zM18.500 7c-3 .5-4.500 2.500-4.500 5.500V17h4.500v-4.500H16c0-2 1-3 2.500-3.300z\"/>\n</symbol>\n\n<symbol id=\"i-moon\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z\"/>\n  <path class=\"ic-s\" d=\"M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z\"/>\n  <path class=\"ic-f\" d=\"M17.500 4l.6 1.300 1.300.6-1.300.6-.6 1.300-.6-1.300-1.300-.6 1.300-.6z\"/>\n</symbol>\n\n<symbol id=\"i-dawn\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M7 17a5 5 0 0 1 10 0z\"/>\n  <path class=\"ic-s\" d=\"M3 17h18M7 17a5 5 0 0 1 10 0M12 5.500V8M5.200 9.200l1.700 1.700M18.800 9.200l-1.700 1.700M2.500 13.500H4.500M19.500 13.500h2M9 20.500h6\"/>\n</symbol>\n\n<symbol id=\"i-wave\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M4.500 10v4M8.200 7v10M12 3.800v16.400M15.800 7.500v9M19.500 10.200v3.600\"/></symbol>\n\n<symbol id=\"i-lantern\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M8.500 8h7l1 3.500c0 3.400-1.700 6-4.500 7.500-2.800-1.500-4.500-4.100-4.500-7.500z\"/>\n  <path class=\"ic-s\" d=\"M12 2.500V5M9.500 5h5M8.500 8h7l1 3.500c0 3.400-1.700 6-4.500 7.500-2.800-1.500-4.500-4.100-4.500-7.500zM12 8v11M10 21.500h4\"/>\n</symbol>\n\n<symbol id=\"i-shield\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M12 3l7 2.800v5.400c0 4.400-3 8-7 9.800-4-1.800-7-5.400-7-9.800V5.800z\"/>\n  <path class=\"ic-s\" d=\"M12 3l7 2.800v5.400c0 4.400-3 8-7 9.800-4-1.800-7-5.400-7-9.800V5.800zM8.800 12l2.200 2.200 4.200-4.400\"/>\n</symbol>\n\n<symbol id=\"i-bed\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"7.500\" cy=\"12\" r=\"2\"/>\n  <path class=\"ic-s\" d=\"M3.500 18.500v-12M3.500 15h17v3.500M20.500 15v-3a2.500 2.500 0 0 0-2.500-2.500H11V15\"/>\n  <circle class=\"ic-s\" cx=\"7.500\" cy=\"12\" r=\"2\"/>\n</symbol>\n\n<symbol id=\"i-bowl\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M3.500 11h17a8.500 7 0 0 1-17 0z\"/>\n  <path class=\"ic-s\" d=\"M3.500 11h17a8.500 7 0 0 1-17 0zM9 4.500c-1 1 1 2 0 3.200M13 4c-1 1 1 2 0 3.200M17 4.500c-1 1 1 2 0 3.200\"/>\n</symbol>\n\n<symbol id=\"i-clock\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path class=\"ic-s\" d=\"M12 7v5.200l3.300 2\"/>\n</symbol>\n\n<symbol id=\"i-globe\" viewBox=\"0 0 24 24\">\n  <circle class=\"ic-a\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path class=\"ic-s\" d=\"M3 12h18M12 3c3 2.700 3 15.300 0 18M12 3c-3 2.700-3 15.300 0 18\"/>\n</symbol>\n\n<symbol id=\"i-pen\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M4 20l1-4.200L16.500 4.300a2 2 0 0 1 2.800 0l.4.4a2 2 0 0 1 0 2.800L8.200 19z\"/>\n  <path class=\"ic-s\" d=\"M4 20l1-4.200L16.500 4.300a2 2 0 0 1 2.800 0l.4.4a2 2 0 0 1 0 2.800L8.200 19zM14.500 6.300l3.200 3.200\"/>\n</symbol>\n\n<symbol id=\"i-ig\" viewBox=\"0 0 24 24\">\n  <rect class=\"ic-s\" x=\"3.500\" y=\"3.500\" width=\"17\" height=\"17\" rx=\"5.500\"/>\n  <circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"4\"/>\n  <circle class=\"ic-f\" cx=\"17\" cy=\"7\" r=\"1.100\"/>\n</symbol>\n\n<symbol id=\"i-yt\" viewBox=\"0 0 24 24\">\n  <rect class=\"ic-a\" x=\"2.500\" y=\"6\" width=\"19\" height=\"12\" rx=\"4\"/>\n  <rect class=\"ic-s\" x=\"2.500\" y=\"6\" width=\"19\" height=\"12\" rx=\"4\"/>\n  <path class=\"ic-f\" d=\"M10.300 9.600v4.800l4.200-2.400z\"/>\n</symbol>\n\n<symbol id=\"i-mail\" viewBox=\"0 0 24 24\">\n  <rect class=\"ic-a\" x=\"3\" y=\"5.500\" width=\"18\" height=\"13\" rx=\"3\"/>\n  <rect class=\"ic-s\" x=\"3\" y=\"5.500\" width=\"18\" height=\"13\" rx=\"3\"/>\n  <path class=\"ic-s\" d=\"M4 8l8 5.500L20 8\"/>\n</symbol>\n\n<symbol id=\"i-sparkle\" viewBox=\"0 0 24 24\">\n  <path class=\"ic-a\" d=\"M12 3.500l2 5.500 5.500 2-5.500 2-2 5.500-2-5.500L4.500 11l5.500-2z\"/>\n  <path class=\"ic-s\" d=\"M12 3.500l2 5.500 5.500 2-5.500 2-2 5.500-2-5.500L4.500 11l5.500-2z\"/>\n</symbol>\n\n<symbol id=\"i-caret\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M6 9.5l6 6 6-6\"/></symbol>\n<symbol id=\"i-target\" viewBox=\"0 0 24 24\"><circle class=\"ic-a\" cx=\"12\" cy=\"12\" r=\"8\"/><circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"8.5\"/><circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"4.5\"/><circle class=\"ic-f\" cx=\"12\" cy=\"12\" r=\"1.6\"/></symbol>\n<symbol id=\"i-compass\" viewBox=\"0 0 24 24\"><circle class=\"ic-s\" cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"ic-a\" d=\"M15.8 8.2l-2 5.6-5.6 2 2-5.6z\"/><path class=\"ic-s\" d=\"M15.8 8.2l-2 5.6-5.6 2 2-5.6z\"/></symbol>\n<symbol id=\"i-list\" viewBox=\"0 0 24 24\"><rect class=\"ic-a\" x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><rect class=\"ic-s\" x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path class=\"ic-s\" d=\"M9 4V3h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4\"/></symbol>\n<symbol id=\"i-wallet\" viewBox=\"0 0 24 24\"><rect class=\"ic-a\" x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"3\"/><path class=\"ic-s\" d=\"M4 8.5V7a2 2 0 0 1 2-2h11M3 9a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 13.5h2.5\"/></symbol>\n<symbol id=\"i-folder\" viewBox=\"0 0 24 24\"><path class=\"ic-a\" d=\"M3.5 7a2 2 0 0 1 2-2H9l2 2.5h7.500a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/><path class=\"ic-s\" d=\"M3.5 7a2 2 0 0 1 2-2H9l2 2.5h7.500a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></symbol>\n<symbol id=\"i-camera\" viewBox=\"0 0 24 24\"><rect class=\"ic-a\" x=\"3\" y=\"7\" width=\"18\" height=\"12\" rx=\"3\"/><path class=\"ic-s\" d=\"M8 7l1.200-2h5.600L16 7M5.500 7H18.500a2.500 2.500 0 0 1 2.500 2.500v7A2.500 2.500 0 0 1 18.500 19h-13A2.500 2.500 0 0 1 3 16.500v-7A2.500 2.500 0 0 1 5.500 7z\"/><circle class=\"ic-s\" cx=\"12\" cy=\"13\" r=\"3.2\"/></symbol>\n<symbol id=\"i-fb\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M14 8.500h2.500V5.200H14a3.500 3.500 0 0 0-3.500 3.500V11H8v3.200h2.500V21h3.300v-6.800h2.500l.5-3.200h-3V8.800c0-.2.100-.3.200-.3z\"/></symbol>\n<symbol id=\"i-tt\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M14 4v10.200a3.300 3.300 0 1 1-3.300-3.300M14 4c.4 2.300 1.900 3.800 4.200 4v2.800c-1.600 0-3-.5-4.200-1.400\"/></symbol>\n<symbol id=\"i-link\" viewBox=\"0 0 24 24\"><path class=\"ic-s\" d=\"M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1\"/></symbol>\n<symbol id=\"i-hand\" viewBox=\"0 0 24 24\"><path class=\"ic-a\" d=\"M3 12.500l4.500-3.500 4 1.500 4-1.500L21 12.500l-5 5.500h-4l-2-1.500z\"/><path class=\"ic-s\" d=\"M3 12.500l4.500-3.500 4 1.500 4-1.500L21 12.500l-5 5.500h-4.500L8 15.500M3 12.500l3 3M21 12.500l-3 3\"/></symbol>\n<symbol id=\"i-wa\" viewBox=\"0 0 24 24\"><path class=\"ic-a\" d=\"M12 3.500a8.500 8.500 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z\"/><path class=\"ic-s\" d=\"M12 3.500a8.500 8.500 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500zM9 8.500c.3 2.800 2.700 5.300 5.800 6.300l1.200-1.300-1.800-1-.9.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.9-1-1.800z\"/></symbol>\n</svg>\n";
+  function mount(){ if(document.getElementById('spriteIkon')) return; var d=document.createElement('div'); d.id='spriteIkon'; d.setAttribute('aria-hidden','true'); d.style.display='none'; d.innerHTML=S; document.body.insertBefore(d, document.body.firstChild); }
+  if(document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  window.ic = function(n, cls){ return '<svg class="i'+(cls?' '+cls:'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; };
+})();
 
-<section id="hub" class="screen">
-  <canvas id="cv" aria-label="Peta wilayah Benteng Huffazh"></canvas>
-  <div class="hud">
-    <div class="hl">
-      <button class="pill" id="tierP"><span class="ic"><svg><use href="#i-masjid"/></svg><b class="lvb" id="lvB">1</b></span><span><span id="tierT">Desa</span><small id="tierS"></small></span></button>
-      <button class="pill alamp" id="alamP" aria-label="Cuaca dan waktu sholat"><span class="aic" id="alamIc"></span><span><span id="alamT">--.--</span><small id="alamS">Sholat</small></span></button>
+</script>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-brand"><span class="ring">A</span> PPTQ Al Azzaam</a>
+    <div class="nav-search" id="navSearch" role="search">
+      <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="navQ" placeholder="Cari di website…" autocomplete="off" aria-label="Cari di website">
+      <div class="sres" id="navRes" hidden></div>
     </div>
-    <div class="res"><div class="pill" id="goldP"><svg><use href="#i-coin"/></svg><span id="gold">0</span></div><button class="pill pasp" id="pasP" aria-label="Barak dan kekuatan pasukan"><svg><use href="#i-troop"/></svg><span><span id="pas">0</span><small id="kuatS">⚔ 0</small></span></button><button class="pill poinp" id="poinP" aria-label="Misi harian dan poin"><svg><use href="#i-star"/></svg><span id="poin">0</span><i class="mdot" id="misiDot" hidden></i></button></div>
-  </div>
-  <button class="btn b-gold lvup" id="lvUp" hidden></button>
-  <button class="putar suarab" id="suaraB" aria-label="Matikan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="gel" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <button class="putar" id="putarB" aria-label="Putar peta 90 derajat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.2l2.2 4.6H9.8z" fill="currentColor"/></svg></button>
-  <nav class="dock" id="dock">
-    <button class="dk" id="dR"><span class="i" style="background:linear-gradient(#f0a070,#d06a5c)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"/></svg></span>Rihlah<small>buka wilayah</small></button>
-    <button class="dk" id="dD"><span class="i" style="background:linear-gradient(#7db8f0,#4a86d0)"><svg viewBox="0 0 24 24"><path d="M4 4l9 9M20 4l-9 9M6 18l3-3M18 18l-3-3M4 20l3-3M20 20l-3-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>Duel<small>rebut wilayah</small></button>
-    <button class="dk" id="dG"><span class="i" style="background:linear-gradient(#b18ae0,#7a56c0)"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 2h-4z" fill="#fff"/><rect x="7" y="6" width="10" height="13" rx="3" fill="#fff"/><circle cx="12" cy="12.5" r="3" fill="#ffd84d"/></svg></span>Garda<small>jaga wilayah</small></button>
-    <button class="dk" id="dP"><span class="i" style="background:linear-gradient(#8fdc72,#55b447)"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="#fff" stroke-width="2"/></svg></span>Peta<small>semua tingkat</small></button>
-  </nav>
-</section>
-
-<section id="rihlah" class="screen" hidden>
-  <div class="mbar"><button class="back" id="rBack" aria-label="Kembali">←</button><div class="t" id="rT">Rihlah</div><div style="width:min(38vw,150px)"><span class="hb" id="rLv" style="font-size:14px">Lv 1</span><div class="mini"><i id="rHp" style="background:#ffd08a"></i></div><div class="mini"><i id="rXp" style="background:#c8f0a0"></i></div></div></div>
-  <div class="rv" id="rMapV"><div class="mapw" id="rMapW"><svg id="rSvg" role="img" aria-label="Peta perjalanan"></svg></div></div>
-  <div class="rv" id="rBatV" hidden>
-    <div class="stage" id="stage"><svg id="bsvg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice"></svg>
-      <div class="bh"><div class="cd"><span id="hName">Santri</span><small id="hHpT"></small><div class="mini hpb"><i id="hHp"></i></div></div><div class="cd e"><span id="eName"></span><small id="eHpT"></small><div class="mini epb"><i id="eHp"></i></div></div></div></div>
-    <div class="panelb"><div class="log" id="log" role="status"></div>
-      <div class="cmds">
-        <button class="btn b-maroon cmd" data-c="serang"><span><svg><use href="#i-sword"/></svg>Serang</span><small>Sambung ayat</small></button>
-        <button class="btn b-teal cmd" data-c="lindung"><span><svg><use href="#i-shield"/></svg>Lindung</span><small>Lengkapi kata</small></button>
-        <button class="btn b-green cmd" data-c="pulih"><span><svg><use href="#i-heal"/></svg>Pulih</span><small>Susun ayat</small></button>
-        <button class="btn b-gold cmd" data-c="pam" id="cPam"><span><svg><use href="#i-star"/></svg>Pamungkas</span><small id="pamS">Rantai ayat</small></button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Beranda</a>
+      <div class="nav-item">
+        <a href="profil.html" class="nav-top-link">Profil <span class="nav-caret"><svg class="i"><use href="#i-caret"/></svg></span></a>
+        <div class="dropdown-menu">
+          <a href="profil.html#sejarah">Sejarah</a>
+          <a href="profil.html#visimisi">Visi &amp; Misi</a>
+          <a href="profil.html#struktur">Struktur Pengurus</a>
+        </div>
       </div>
-      <button class="flee" id="bFlee">Mundur ke peta perjalanan</button></div>
-  </div>
-</section>
-
-<section id="duel" class="screen" hidden>
-  <div class="mbar"><button class="back" id="dBack" aria-label="Keluar">←</button><div class="t" id="dT">Duel<small id="dS"></small><div class="mini" style="width:min(150px,36vw)"><i id="oProg" style="background:#cfe6ff"></i></div></div><div class="timer" id="timer">3:00</div></div>
-  <div class="arena" id="arena"><canvas id="dcv" aria-label="Arena duel"></canvas></div>
-  <div class="board"><div class="done" id="done"></div><div class="tg"><span id="tgT">Bersiap…</span><small id="tgS"></small></div><div class="slots" id="slots"></div><div class="hand" id="hand"></div></div>
-</section>
-
-<section id="garda" class="screen" hidden>
-  <canvas id="gl" aria-label="Arena Garda"></canvas>
-  <div id="gtouch"></div>
-  <div class="ghud" id="ghud">
-    <div class="gtop">
-      <div style="display:flex;gap:8px;align-items:flex-start"><button class="gback" id="gBack" aria-label="Kembali">←</button><div class="gp hp"><span>Nyawa <span id="gHpT">100</span></span><div class="mini"><i id="gHp" style="width:100%"></i></div></div></div>
-      <div class="gp" style="text-align:center"><span id="gWv">Gelombang 1/3</span><small id="gWs"></small></div>
-      <div class="gp sc"><span class="gpl"><span id="gPas">+0</span><small>pasukan</small></span><div class="stk" id="gStk"><i></i><i></i><i></i></div></div>
+      <div class="nav-item">
+        <a href="program.html" class="nav-top-link">Program <span class="nav-caret"><svg class="i"><use href="#i-caret"/></svg></span></a>
+        <div class="dropdown-menu program-dropdown"><a href="program.html">Memuat…</a></div>
+      </div>
+      <a href="berita.html">Berita</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="ppdb.html" class="nav-cta-m">Daftar Santri Baru</a>
     </div>
-    <div class="boss" id="gBoss" hidden>Ghaflah Agung<div class="mini"><i id="gBossI" style="width:100%"></i></div><small id="gBossS"></small></div>
-    <div class="cross"></div><div class="vig" id="gVig"></div><div class="flash" id="gFlash"></div>
-    <div class="banner" id="gBan"><b id="gBanB"></b><span id="gBanS"></span></div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="nav-sbtn" id="navSBtn" type="button" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:22px;height:22px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <a href="ppdb.html" class="nav-cta mg">Daftar Santri Baru</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
-  <div class="ctrl off" id="gCtrl">
-    <div class="stick" id="gStick"><i id="gKnob"></i></div>
-    <div class="ammo" id="gAmmo"></div>
-    <button class="btn b-gold gspec" id="gSpec" hidden>Nur Agung</button>
-    <button class="btn b-plum gload" id="gLoad">Isi Nur</button>
-    <button class="fire" id="gFire" aria-label="Tembak Nur"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 8h12l-2 4h-8z" fill="#9a6a28"/><rect x="15" y="12" width="18" height="24" rx="5" fill="#fffbe6" stroke="#9a6a28" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="#ffb020"/><path d="M13 38h22" stroke="#9a6a28" stroke-width="4" stroke-linecap="round"/></svg></button>
-  </div>
-</section>
+</nav>
+<div class="ticker-wrap" id="tickerWrap"><div class="ticker-track" id="tickerTrack">Memuat info terkini…</div></div>
+<main data-lay="main">
 
-<section id="serang" class="screen" hidden>
-  <canvas id="scv" aria-label="Medan serangan"></canvas>
-  <div class="sgtop">
-    <button class="back" id="sgBack" aria-label="Kembali">←</button>
-    <div class="sgt"><b id="sgNama">Desa</b><small id="sgSub"></small></div>
-    <div class="sgwkt" id="sgWaktu">1:30</div>
-  </div>
-  <div class="sgskor"><span class="sgbin" id="sgBin"></span><b id="sgPct">0%</b><small>hancur</small></div>
-  <div class="sgbawah">
-    <p class="sgtip" id="sgTip">Ketuk tanah di luar zona merah untuk menurunkan pasukan. Tahan untuk menurunkan beruntun. Serangan dimulai saat pasukan pertama turun.</p>
-    <div class="sgbar"><div class="sgpas"><svg><use href="#i-troop"/></svg><span><b id="sgSisa">0</b><small>pasukan siap</small></span></div><button class="btn b-maroon" id="sgAkhir">Batal</button></div>
-  </div>
-</section>
+  <section class="hero" id="heroSection">
+    <div class="wrap">
+      <div>
+        <div class="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <h1>Setiap hafidz dimulai dari <span class="type" id="ty"></span></h1>
+        <p class="lead">PPTQ Al Azzaam, pondok tahfidz Semarang di Gunungpati, Jawa Tengah — memadukan pendidikan tahfidz, diniyah, dan formal dalam satu lingkungan pesantren yang mendidik hati dan pikiran.</p>
+        <div class="btn-row"><a href="ppdb.html" class="btn btn-a mg">Informasi Pendaftaran <svg class="i"><use href="#i-arrow"/></svg></a><a href="#jalan" class="btn btn-o mg">Lihat perjalanannya ↓</a></div>
+      </div>
+      <aside class="card3" data-dyn>
+        <h3>Cari program yang cocok</h3>
+        <label for="selProg">Pilih program</label>
+        <select id="selProg"><option>Memuat…</option></select>
+        <div class="out" id="progOut">Pilih program untuk melihat ringkasannya.</div>
+        <div class="ppdb-line" id="ppdbLine" style="display:none"></div>
+      </aside>
+    </div>
+  </section>
 
-<section id="gate" class="gate" hidden>
-  <div class="gw">
-    <img class="glogo" src="icon-192.png" alt="" width="96" height="96">
-    <h1>Benteng Huffazh</h1>
-    <p class="gsub">Game murajaah PPTQ Al Azzaam</p>
-    <form class="gcard" id="gLogin" hidden><h2>Masuk</h2><p class="gnote">Pakai akun Al-Hafizh: akun <b>Wali Santri</b> untuk ananda, atau akun <b>Ustadz/Ustadzah</b>.</p>
-      <label>Username<input id="gUser" autocomplete="username" autocapitalize="none" required></label>
-      <label>Kata sandi<input id="gPass" type="password" autocomplete="current-password" required></label>
-      <p class="gerr" id="gLoginMsg" role="alert"></p><button class="btn b-green wide" id="gBtn" type="submit">Masuk</button>
-      <p class="gnote">Lupa kata sandi? Ajukan lewat <a href="https://tahfidzalazzaam.com">aplikasi Al-Hafizh</a>.</p></form>
-    <div class="gcard" id="gPick" hidden><h2>Siapa yang bermain?</h2><p class="gnote">Progres disimpan untuk masing-masing ananda.</p><div class="list" id="gPickList"></div><button class="btn b-soft wide" data-keluar>Keluar</button></div>
-    <div class="gcard" id="gClosed" hidden><h2>Game belum dibuka</h2><p class="gnote" id="gClosedMsg"></p><button class="btn b-soft wide" data-keluar>Keluar</button></div>
-    <div class="gcard" id="gNo" hidden><h2>Belum bisa bermain</h2><p class="gnote" id="gNoMsg"></p><button class="btn b-soft wide" data-keluar>Keluar</button></div>
-    <div class="gcard" id="gWait" hidden><p class="gnote" id="gWaitMsg">Memuat…</p></div>
-    <button class="gpasang" id="gPasang" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M7.5 9.5L12 14l4.5-4.5M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pasang di HP sebagai aplikasi</button>
-  </div>
-</section>
-<section id="dunia" class="screen" hidden></section>
-<section id="obrolan" class="screen" hidden></section>
-<section class="sheet" id="sheet" aria-label="Info"></section>
-<section class="sheet q" id="qs" aria-label="Soal murajaah"><div class="shead"><div class="t" id="qT"></div><div class="dots" id="qD"></div><button class="x" id="qX" aria-label="Tutup">×</button></div><div class="sb" id="qb"></div></section>
-<div class="modal" id="modal"><div class="mcard" id="mc"></div></div>
-<div class="singat" id="sIngat" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 16h15.2L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b id="sIngatT"></b><small id="sIngatS"></small></span></div>
-<section class="kunci" id="kunci" role="alertdialog" aria-modal="true" aria-labelledby="kT" hidden>
-  <div class="kbintang" aria-hidden="true"></div>
-  <div class="kw">
-    <svg class="kmasjid" viewBox="0 0 160 120" aria-hidden="true"><path d="M118 18a14 14 0 1 0 12 20.5 11 11 0 1 1-12-20.5z" fill="#f2d06a"/><path d="M28 112V62h104v50z" fill="#fdf3df"/><path d="M48 62c0-22 14-34 32-40 18 6 32 18 32 40z" fill="#f2c24e"/><path d="M80 22V8" stroke="#f2c24e" stroke-width="3" stroke-linecap="round"/><path d="M14 112V44h12v68zM134 112V44h12v68z" fill="#f3e2c0"/><path d="M12 46l8-14 8 14zM132 46l8-14 8 14z" fill="#c45a68"/><path d="M68 112V90a12 12 0 0 1 24 0v22z" fill="#ffcf73"/><path d="M42 78a5 5 0 0 1 10 0v10H42zM108 78a5 5 0 0 1 10 0v10h-10z" fill="#ffcf73"/></svg>
-    <p class="kpre">Waktunya sholat</p>
-    <h1 id="kT">Sholat</h1>
-    <p class="kjam" id="kJ"></p>
-    <div class="kcd" id="kCd">20:00</div>
-    <p class="kb" id="kB"></p>
-    <p class="knote">Game istirahat sebentar. Ayo ambil wudhu dan sholat dulu. Progresmu sudah tersimpan.</p>
-  </div>
-</section>
-<section class="mushaf" id="mushaf" aria-label="Tilawah" hidden>
-  <header class="mqbar"><button class="mqx" id="mqX" aria-label="Tutup">&#x2715;</button><div class="mqt"><b id="mqT">Tilawah</b><small id="mqS"></small></div><button class="mqmode" id="mqMode">Ikuti suara</button><div class="mqprog"><i id="mqBar"></i></div></header>
-  <div class="mqpages" id="mqPages"></div>
-  <footer class="mqctl"><p class="mqst" id="mqSt" role="status"></p><button class="mqmic" id="mqMic" aria-label="Mulai membaca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></footer>
-</section>
-<input type="file" id="fotoIn" accept="image/*" capture="user" hidden>
-<div class="toast" id="toast" role="status"></div>
-<div class="count" id="count" hidden></div>
-<div class="load" id="load">Benteng Huffazh<small id="loadS">Menyiapkan wilayah…</small></div>
+  <section class="stats">
+    <div class="wrap">
+      <div class="stat rv"><svg class="i"><use href="#i-users"/></svg><div><b id="stSantri" data-dyn>–</b><span>Santri aktif</span></div></div>
+      <div class="stat rv"><svg class="i"><use href="#i-cap"/></svg><div><b id="stUstadz" data-dyn>–</b><span>Asatidzah &amp; pengajar</span></div></div>
+      <div class="stat rv"><svg class="i"><use href="#i-quran"/></svg><div><b id="stProgram" data-dyn>–</b><span>Program pendidikan</span></div></div>
+    </div>
+  </section>
 
-<script src="core.js"></script>
-<script src="hub.js"></script>
-<script src="rihlah.js"></script>
-<script src="duel.js"></script>
-<script src="garda.js"></script>
-<script src="net.js"></script>
-<script src="pwa.js"></script>
-<script src="sholat.js"></script>
-<script src="cuaca.js"></script>
-<script src="desa.js"></script>
-<script src="misi.js"></script>
-<script src="pasukan.js"></script>
-<script src="serang.js"></script>
-<script src="gaya.js"></script>
-<script src="tata.js"></script>
-<script src="luas.js"></script>
-<script src="dunia.js"></script>
-<script src="musim.js"></script>
-<script src="kartu.js"></script>
-<script src="halaqah.js"></script>
-<script src="obrolan.js"></script>
-<script src="suara.js"></script>
-<script>boot()</script>
+  <section class="band" id="tentang">
+    <div class="wrap tentang">
+      <div class="rv">
+        <div class="eb">Tentang kami</div>
+        <h2 class="sec-t">Tentang Pondok</h2>
+        <p id="tentangText" data-dyn>Memuat…</p>
+        <a href="profil.html" class="btn mg">Selengkapnya <svg class="i"><use href="#i-arrow"/></svg></a>
+        <div class="pt" id="ptBox" hidden>
+          <div class="pt-h"><h4>Postingan Terbaru</h4><a href="berita.html">Semua berita <svg class="i"><use href="#i-arrow"/></svg></a></div>
+          <div class="pt-c" id="ptCar" data-dyn><div class="pt-d" id="ptDots"></div><div class="pt-a"><button type="button" id="ptP" aria-label="Sebelumnya">‹</button><button type="button" id="ptN" aria-label="Berikutnya">›</button></div></div>
+        </div>
+      </div>
+      <div class="vm-panel">
+        <div class="vm-box rv"><h3><svg class="i"><use href="#i-target"/></svg> Visi</h3><ol id="accVisi" data-dyn></ol></div>
+        <div class="vm-box rv"><h3><svg class="i"><use href="#i-compass"/></svg> Misi</h3><ol id="accMisi" data-dyn></ol></div>
+        <div class="lay-mini rv">
+          <div class="lm-t">Layanan informasi</div>
+          <a href="ppdb.html"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><span class="lmx"><b>Calon Santri &amp; Wali</b><small>Syarat, jadwal &amp; biaya PPDB</small></span><svg class="i ar"><use href="#i-arrow"/></svg></a>
+          <a href="https://tahfidzalazzaam.com"><span class="ic"><svg class="i"><use href="#i-quran"/></svg></span><span class="lmx"><b>Wali Santri</b><small>Pantau hafalan lewat Portal Al-Hafizh</small></span><svg class="i ar"><use href="#i-arrow"/></svg></a>
+          <a href="#kontak"><span class="ic"><svg class="i"><use href="#i-donate"/></svg></span><span class="lmx"><b>Umum &amp; Donatur</b><small>Kenali lembaga &amp; salurkan infaq</small></span><svg class="i ar"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ekskul" hidden>
+    <div class="wrap">
+      <div class="eb rv" style="display:flex;justify-content:center">Ekstrakurikuler</div>
+      <h2 class="sec-t rv" style="text-align:center">Mengasah Bakat di Luar Kelas</h2>
+      <p class="sub rv" style="text-align:center;margin-left:auto;margin-right:auto">Selain menghafal Al-Qur'an, santri mengembangkan minat dan keterampilan lewat beragam kegiatan.</p>
+      <div class="ek-g" id="ekG" data-dyn></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="jalan">
+    <div class="wrap">
+      <div class="eb rv">Jadwal kegiatan santri</div>
+      <h2 class="sec-t rv">Sehari di Al Azzaam</h2>
+      <p class="sub rv">Gulir ke bawah, ikuti perjalanan santri dari subuh hingga malam.</p>
+      <div class="jr" id="jr" data-dyn><div class="jf" id="jf"></div><div class="empty-state">Memuat jadwal kegiatan…</div></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="berita">
+    <div class="wrap">
+      <div class="eb rv">Kabar terbaru</div>
+      <h2 class="sec-t rv">Berita &amp; Kegiatan Santri</h2>
+      <div class="berita-grid" id="beritaGrid" data-dyn><div class="empty-state">Memuat berita…</div></div>
+      <div class="more-row"><a class="btn btn-line mg" href="berita.html">Semua Berita <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="band" id="galeri">
+    <div class="wrap">
+      <div class="eb rv">Galeri</div>
+      <h2 class="sec-t rv">Potret Kegiatan</h2>
+      <div class="gs" id="miniGaleriGrid" data-dyn></div>
+      <div class="more-row"><a class="btn btn-line mg" href="galeri.html">Lihat semua galeri <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="instagram">
+    <div class="wrap">
+      <div class="eb rv"><svg class="i" style="width:16px;height:16px;"><use href="#i-camera"/></svg> Update Instagram</div>
+      <h2 class="sec-t rv">Dari Layar Kami</h2>
+      <div class="ig-embed-grid" id="igGridHome" data-dyn><div class="empty-state">Memuat postingan Instagram…</div></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="testimoni">
+    <div class="wrap">
+      <div class="eb rv"><svg class="i" style="width:16px;height:16px;"><use href="#i-quote"/></svg> Kata Mereka</div>
+      <h2 class="sec-t rv">Testimoni Wali &amp; Alumni</h2>
+      <div class="tst-sum rv" id="tstSum" data-dyn></div>
+      <div class="tst-g" id="tstGrid" data-dyn></div>
+      <div class="tst-nav" id="tstNav" style="display:none"><div class="d" id="tstDots"></div><div class="c"><button type="button" id="tstP" aria-label="Sebelumnya"><svg class="i"><use href="#i-arrow"/></svg></button><button type="button" id="tstN" aria-label="Berikutnya"><svg class="i"><use href="#i-arrow"/></svg></button></div></div>
+      <div class="tst-foot" id="tstFoot" data-dyn></div>
+      <div class="tst-cta rv"><div><b>Pernah bersama kami?</b><span>Bagikan pengalaman Anda — boleh dengan foto atau video. Ulasan tampil setelah disetujui admin.</span></div><button type="button" class="btn btn-a mg" id="tstOpen">Tulis ulasan</button></div>
+    </div>
+  </section>
+
+
+<div class="tm" id="tstModal" role="dialog" aria-modal="true" aria-labelledby="tstT" hidden>
+  <form class="tf" id="tstForm" novalidate>
+    <button type="button" class="tx" id="tstX" aria-label="Tutup"><svg class="i"><use href="#i-close"/></svg></button>
+    <h3 id="tstT">Tulis ulasan</h3>
+    <p class="tn">Ulasan akan kami tinjau dulu sebelum ditampilkan.</p>
+    <label>Nama<input name="nama" maxlength="80" required autocomplete="name"></label>
+    <label>Anda adalah<select name="peran"><option>Wali santri</option><option>Alumni</option><option>Santri</option><option>Tamu / pengunjung</option><option>Lainnya</option></select></label>
+    <div class="fld"><span>Penilaian</span><div class="rate" id="tstRate" role="radiogroup" aria-label="Bintang"></div></div>
+    <label>Ulasan Anda<textarea name="isi" rows="5" maxlength="1200" required placeholder="Ceritakan pengalaman Anda…"></textarea></label>
+    <label>Foto atau video (opsional)<input type="file" name="media" accept="image/*,video/mp4,video/webm,video/quicktime"><small>Foto otomatis diperkecil. Video maksimal 25 MB.</small></label>
+    <input type="text" name="situs" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+    <label class="ck"><input type="checkbox" name="setuju" required> Saya setuju ulasan dan media ini ditampilkan di website setelah disetujui admin.</label>
+    <div class="tmsg" id="tstMsg" role="status"></div>
+    <button class="btn btn-a" id="tstSend" type="submit">Kirim ulasan</button>
+  </form>
+</div>
+
+  <section class="band" id="ppdb">
+    <div class="wrap">
+      <div class="qs rv">
+        <h2>Pendaftaran Santri Baru Dibuka</h2>
+        <p>Amanahkan pendidikan Al-Qur'an putra-putri Anda bersama kami.</p>
+        <a href="ppdb.html" class="btn btn-a mg" id="ctaBtn">Informasi &amp; Pendaftaran <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="kontak">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><svg class="i"><use href="#i-star8"/></svg> PPTQ Al Azzaam</div>
+      <p>Pondok Pesantren Tahfidz Al-Qur'an — Gunungpati, Semarang, Jawa Tengah.</p>
+      <div class="social-row" id="socialRow" data-dyn></div>
+    </div>
+    <div>
+      <h4>Tautan</h4>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="ppdb.html">Pendaftaran</a></li>
+        <li><a href="https://tahfidzalazzaam.com">Portal Wali Santri</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <ul id="kontakList" data-dyn>
+        <li>Memuat…</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" data-dyn>© <span id="yearNow"></span> PPTQ Al Azzaam Gunungpati, Semarang. Seluruh hak cipta dilindungi.</div>
+</footer>
+<div class="flyer-overlay" id="flyerOverlay" onclick="if(event.target.id==='flyerOverlay') closeFlyer()">
+  <div class="flyer-box">
+    <button class="flyer-close" onclick="closeFlyer()" aria-label="Tutup"><svg class="i"><use href="#i-close"/></svg></button>
+    <img id="flyerImage" src="" alt="Info" onclick="clickFlyer()">
+  </div>
+</div>
+<script src="shared.js?v=14"></script>
+<script src="layout.js?v=3"></script>
+<script>
+
+const ICONS = {'Tahfidz':'quran','Diniyah':'dome','SMP':'school','MA':'cap'};
+let PROG = [];
+
+const TYW = ['hafalan pertama','niat yang lurus','satu ayat','doa orang tua'];
+/* kunci tinggi judul: ukur semua kata, pakai yang tertinggi, supaya halaman tidak bergeser saat teks berganti */
+function lockH1(){
+  const ty = $('#ty'), h = ty && ty.closest('h1'); if(!h) return;
+  const keep = ty.textContent; h.style.minHeight = '';
+  let mx = 0; TYW.forEach(w=>{ ty.textContent = w; mx = Math.max(mx, h.offsetHeight); });
+  ty.textContent = keep; h.style.minHeight = mx + 'px';
+}
+lockH1(); addEventListener('resize', lockH1); if(document.fonts && document.fonts.ready) document.fonts.ready.then(lockH1);
+typeWords($('#ty'), TYW);
+
+function setStat(id, val){
+  const el = document.getElementById(id); if(!el) return;
+  const v = (val == null || val === '') ? '—' : String(val).trim();
+  if(/^\d+$/.test(v)){
+    el.setAttribute('data-n', v); el.__cu = 0; el.textContent = '0';
+    const r = el.closest('.rv');
+    if(!r || r.classList.contains('on')) countUp(el);
+  } else el.textContent = v;
+}
+async function loadPengaturan(){
+  const {data} = await sb.from('pengaturan_situs').select('key,value');
+  const map = {}; (data||[]).forEach(r=>map[r.key]=r.value);
+  setStat('stSantri', map.jumlah_santri);
+  setStat('stUstadz', map.jumlah_ustadz);
+  document.getElementById('tentangText').textContent = map.ringkasan_tentang || 'Ringkasan profil pondok akan tampil di sini. Isi lewat panel admin (Pengaturan Situs → Ringkasan Singkat).';
+  const toItems = (text, fb) => {
+    const items = (text||'').split('\n').map(s=>s.trim()).filter(Boolean);
+    return items.length ? items.map(s=>`<li>${esc(s)}</li>`).join('') : `<li>${fb}</li>`;
+  };
+  document.getElementById('accVisi').innerHTML = toItems(map.profil_visi, 'Konten visi belum diisi.');
+  document.getElementById('accMisi').innerHTML = toItems(map.profil_misi, 'Konten misi belum diisi.');
+}
+async function loadProgram(){
+  const {data, error} = await sb.from('program').select('*').order('urutan');
+  if(error || !data || data.length===0){
+    document.getElementById('selProg').innerHTML = '<option>Belum ada program</option>';
+    setStat('stProgram', 0);
+    return;
+  }
+  PROG = data;
+  setStat('stProgram', data.length);
+  const sel = document.getElementById('selProg');
+  sel.innerHTML = data.map((p,i)=>`<option value="${i}">${esc(p.nama)}</option>`).join('');
+  sel.onchange = showProg; showProg();
+}
+let KEG = [];
+async function loadKegiatan(){
+  const jr = document.getElementById('jr'); if(!jr) return;
+  const {data, error} = await sb.from('kegiatan_santri').select('*').eq('status','published').order('urutan');
+  if(error || !data || !data.length){ jr.innerHTML = '<div class="jf" id="jf"></div><div class="empty-state">Jadwal kegiatan belum diisi. Tambahkan lewat panel admin → Jadwal Kegiatan.</div>'; return; }
+  KEG = data;
+  jr.innerHTML = '<div class="jf" id="jf"></div>' + data.map((k,i)=>{
+    const fo = Array.isArray(k.foto_urls) ? k.foto_urls.filter(Boolean) : [];
+    const jam = [k.jam_mulai,k.jam_selesai].filter(Boolean).join(' – ');
+    return `<div class="stp"><span class="dot"><b>${esc(k.jam_mulai||i+1)}</b></span>
+      <div class="tgs">${k.hari?`<span class="tg">${esc(k.hari)}</span>`:''}${k.jam_selesai?`<span class="tg jm">${esc(jam)}</span>`:''}</div>
+      <h3>${esc(k.judul)}</h3>
+      ${k.deskripsi?`<p>${esc(k.deskripsi)}</p>`:''}
+      ${fo.length?`<div class="kf">${fo.slice(0,4).map((u,n)=>`<button type="button" class="kfi" data-k="${i}" data-n="${n}" aria-label="Lihat foto ${n+1}"><img src="${esc(u)}" alt="${esc(k.judul)}" loading="lazy">${n===3&&fo.length>4?`<span class="more">+${fo.length-4}</span>`:''}</button>`).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+  jr.querySelectorAll('.kfi').forEach(b=>b.onclick=()=>kgOpen(+b.dataset.k,+b.dataset.n));
+  journey();
+}
+let kgK = 0, kgN = 0;
+function kgOpen(k,n){
+  kgK = k; kgN = n;
+  let L = document.getElementById('kgLb');
+  if(!L){
+    L = document.createElement('div'); L.id = 'kgLb'; L.className = 'kgl';
+    L.innerHTML = '<button class="kx" aria-label="Tutup"><svg class="i"><use href="#i-close"/></svg></button><button class="kn kp" aria-label="Sebelumnya">‹</button><img alt=""><button class="kn kq" aria-label="Berikutnya">›</button><div class="kc"></div>';
+    document.body.appendChild(L);
+    L.onclick = e=>{ if(e.target===L || e.target.closest('.kx')) L.classList.remove('open'); };
+    L.querySelector('.kp').onclick = e=>{ e.stopPropagation(); kgStep(-1); };
+    L.querySelector('.kq').onclick = e=>{ e.stopPropagation(); kgStep(1); };
+    addEventListener('keydown', e=>{ if(!L.classList.contains('open')) return; if(e.key==='Escape') L.classList.remove('open'); if(e.key==='ArrowLeft') kgStep(-1); if(e.key==='ArrowRight') kgStep(1); });
+  }
+  L.classList.add('open'); kgShow();
+}
+function kgStep(d){ const fo = KEG[kgK].foto_urls; kgN = (kgN + d + fo.length) % fo.length; kgShow(); }
+function kgShow(){
+  const L = document.getElementById('kgLb'), fo = KEG[kgK].foto_urls;
+  L.querySelector('img').src = fo[kgN];
+  L.querySelector('.kc').textContent = KEG[kgK].judul + ' · ' + (kgN+1) + '/' + fo.length;
+  L.querySelectorAll('.kn').forEach(b=>b.style.display = fo.length>1 ? '' : 'none');
+}
+
+function showProg(){
+  const p = PROG[+document.getElementById('selProg').value]; if(!p) return;
+  const d = p.deskripsi || '';
+  document.getElementById('progOut').innerHTML = `<b>${esc(p.nama)}</b><span class="d">${esc(d)}</span><a href="program.html${p.jenjang?'?jenjang='+encodeURIComponent(p.jenjang):''}">Lihat detail program →</a>`;
+}
+function journey(){
+  const jr = document.getElementById('jr'); if(!jr) return;
+  const r = jr.getBoundingClientRect(), mid = innerHeight * .6;
+  const p = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
+  const f = document.getElementById('jf'); if(f) f.style.height = p * 100 + '%';
+  $$('.stp').forEach(s=>s.classList.toggle('on', s.getBoundingClientRect().top < mid));
+}
+addEventListener('scroll', journey, {passive:true}); addEventListener('resize', journey);
+
+async function loadPpdbLine(){
+  const {data} = await sb.from('info_ppdb').select('tahun_ajaran').eq('status','published').order('updated_at',{ascending:false}).limit(1);
+  if(data && data[0] && data[0].tahun_ajaran){
+    const el = document.getElementById('ppdbLine'); el.style.display = 'flex';
+    el.innerHTML = `<span>Pendaftaran tahun ajaran ${esc(data[0].tahun_ajaran)} dibuka — <a href="ppdb.html" style="text-decoration:underline">lihat caranya</a></span>`;
+  }
+}
+async function loadGaleriMini(){
+  const {data} = await sb.from('galeri').select('*').order('urutan').order('created_at',{ascending:false}).limit(6);
+  const grid = document.getElementById('miniGaleriGrid');
+  if(!data || data.length===0){ grid.innerHTML = '<div class="empty-state">Belum ada foto.</div>'; return; }
+  grid.innerHTML = data.map(g=>{
+    const thumb = g.tipe === 'youtube' ? getYoutubeThumbnail(g.youtube_url) : g.media_url;
+    return `<a href="galeri.html" class="${g.tipe==='youtube'?'yt-thumb-wrap':''}"><img src="${esc(thumb)}" alt="${esc(g.judul||'')}" loading="lazy">${g.tipe==='youtube'?'<div class="yt-play-icon"></div>':''}</a>`;
+  }).join('');
+}
+async function loadBerita(){
+  const {data, error} = await sb.from('berita').select('*').eq('status','published').order('tanggal_publish',{ascending:false}).limit(3);
+  const grid = document.getElementById('beritaGrid');
+  if(error || !data || data.length===0){ grid.innerHTML = '<div class="empty-state">Belum ada berita. Tambahkan lewat panel admin.</div>'; return; }
+  grid.innerHTML = data.map(b=>`
+    <a href="berita.html?slug=${encodeURIComponent(b.slug)}" class="bk rv">
+      <div class="th">${b.foto_url ? `<img src="${esc(b.foto_url)}" alt="${esc(b.judul)}" loading="lazy">` : ic('image')}</div>
+      <div class="bd"><div class="kt">${esc(b.kategori)}</div><h3>${esc(b.judul)}</h3><div class="tg">${fmtTanggal(b.tanggal_publish)}</div></div>
+    </a>`).join('');
+}
+function _stars(n){ n=Math.max(0,Math.min(5,Math.round(n))); return '<span class="stars" aria-label="'+n+' dari 5">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>'; }
+
+function tstSlider(n){
+  const G = document.getElementById('tstGrid'), nav = document.getElementById('tstNav');
+  const on = n > 3;
+  G.classList.toggle('slide', on); nav.style.display = on ? '' : 'none';
+  if(!on) return;
+  const C = [...G.children], D = document.getElementById('tstDots'), P = document.getElementById('tstP'), N = document.getElementById('tstN');
+  D.innerHTML = C.map((_,i)=>`<button type="button" aria-label="Ulasan ${i+1}"></button>`).join('');
+  const step = ()=> C[0].offsetWidth + 20;
+  const upd = ()=>{ const i = Math.min(C.length-1, Math.round(G.scrollLeft/step())), end = G.scrollLeft + G.clientWidth >= G.scrollWidth - 4;
+    P.disabled = G.scrollLeft < 4; N.disabled = end; [...D.children].forEach((b,k)=>b.classList.toggle('on', end ? k===C.length-1 : k===i)); };
+  P.onclick = ()=>G.scrollBy({left:-step()}); N.onclick = ()=>G.scrollBy({left:step()});
+  [...D.children].forEach((b,i)=>b.onclick = ()=>G.scrollTo({left:i*step()}));
+  G.onscroll = upd; upd();
+  G.querySelectorAll('.rv').forEach(e=>e.classList.add('on'));
+}
+
+
+let ptT, ptK = 0;
+async function loadPostingan(){
+  const box = document.getElementById('ptBox'); if(!box) return;
+  const {data} = await sb.from('berita').select('judul,slug,kategori,foto_url,tanggal_publish').eq('status','published').order('tanggal_publish',{ascending:false}).limit(3);
+  if(!data || !data.length) return;
+  const car = document.getElementById('ptCar'), ctl = [...car.children];
+  car.innerHTML = data.map((b,i)=>`<a class="pt-s ${i?'':'on'}" href="berita.html?slug=${encodeURIComponent(b.slug)}"><div class="im">${b.foto_url?`<img src="${esc(b.foto_url)}" alt="" loading="${i?'lazy':'eager'}">`:''}</div><div class="sh"></div><div class="ptx">${b.kategori?`<span class="cat">${esc(b.kategori)}</span>`:''}<h5>${esc(b.judul)}</h5><span class="dt">${fmtTanggal(b.tanggal_publish)}</span></div></a>`).join('');
+  ctl.forEach(c=>car.appendChild(c));
+  const sl = [...car.querySelectorAll('.pt-s')], D = document.getElementById('ptDots'), many = sl.length > 1;
+  D.innerHTML = many ? sl.map(()=>'<button type="button"></button>').join('') : '';
+  car.querySelector('.pt-a').style.display = many ? '' : 'none';
+  const go = n=>{ ptK = (n + sl.length) % sl.length; sl.forEach((x,i)=>x.classList.toggle('on', i===ptK)); [...D.children].forEach((x,i)=>x.classList.toggle('on', i===ptK)); };
+  [...D.children].forEach((b,i)=>b.onclick = ()=>{ go(i); auto(); });
+  document.getElementById('ptP').onclick = ()=>{ go(ptK-1); auto(); }; document.getElementById('ptN').onclick = ()=>{ go(ptK+1); auto(); };
+  const auto = ()=>{ clearInterval(ptT); if(many) ptT = setInterval(()=>go(ptK+1), 4500); };
+  car.addEventListener('mouseenter', ()=>clearInterval(ptT)); car.addEventListener('mouseleave', auto);
+  go(0); auto(); box.hidden = false;
+}
+async function loadTestimoni(){
+  const sec = document.getElementById('testimoni'); if(!sec) return;
+  let rev = [], sum = null, peta = '';
+  const google = false;
+  const {data} = await sb.from('testimoni').select('*').eq('status','published').order('urutan');
+  rev = (data||[]).filter(v=>v.isi||v.link_url).map(v=>({nama:v.nama, foto:v.foto_url, bintang:v.bintang, teks:v.isi, waktu:v.waktu, tautan:v.link_url, media:v.media_url, mtipe:v.media_tipe, peran:v.peran}));
+  if(rev.length){ const rt = rev.filter(x=>x.bintang); if(rt.length){ const avg = rt.reduce((a,b)=>a+b.bintang,0)/rt.length; sum = {rating:Math.round(avg*10)/10, jumlah:rev.length}; } }
+  if(!peta){ try{ const {data} = await sb.from('pengaturan_situs').select('value').eq('key','google_maps_url').limit(1); peta = (data&&data[0]&&data[0].value)||''; }catch(e){} }
+  document.getElementById('tstSum').innerHTML = sum ? `<b>${String(sum.rating).replace('.',',')}</b>${_stars(sum.rating)}<span>${sum.jumlah} ulasan${google?' di Google Maps':''}</span>` : '';
+  document.getElementById('tstGrid').innerHTML = !rev.length ? '<div class="empty-state" style="grid-column:1/-1">Belum ada ulasan. Jadilah yang pertama membagikan pengalaman Anda.</div>' : rev.map(v=>{
+    if(!v.teks && v.tautan){
+      const hr = esc(normalizeLink(v.tautan));
+      return `<a class="tst tl rv" href="${hr}" target="_blank" rel="noopener"><span class="gm"><svg class="i"><use href="#i-pin"/></svg></span>${v.bintang?_stars(v.bintang):''}<b>${esc(v.nama||'Ulasan di Google Maps')}</b><p>${esc(v.waktu||'Baca ulasan lengkapnya langsung di Google Maps.')}</p><span class="go">Buka ulasan ${ic('arrow')}</span></a>`;
+    }
+    const ini = esc((v.nama||'?').trim().charAt(0).toUpperCase());
+    const nm = v.tautan ? `<a href="${esc(normalizeLink(v.tautan))}" target="_blank" rel="noopener">${esc(v.nama)}</a>` : esc(v.nama);
+    const mdh = v.media ? `<div class="md">${v.mtipe==='video'?`<video src="${esc(v.media)}" controls preload="metadata" playsinline></video>`:`<img src="${esc(v.media)}" alt="Foto dari ${esc(v.nama)}" loading="lazy">`}</div>` : '';
+    return `<article class="tst rv">${mdh}${_stars(v.bintang||5)}<p>${esc(v.teks)}</p><div class="who"><div class="av">${v.foto?`<img src="${esc(v.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:ini}</div><div><b>${nm}</b><span>${esc([v.peran,v.waktu].filter(Boolean).join(' · '))}</span></div></div></article>`;
+  }).join('');
+  tstSlider(rev.length);
+  document.getElementById('tstFoot').innerHTML = (peta?`<a class="btn btn-line mg" href="${esc(normalizeLink(peta))}" target="_blank" rel="noopener">Lihat ulasan di Google Maps ${ic('arrow')}</a>`:'');
+}
+/* ---------- Kirim ulasan oleh pengunjung (menunggu persetujuan admin) ---------- */
+(function(){
+  const M = document.getElementById('tstModal'); if(!M) return;
+  const F = document.getElementById('tstForm'), msg = document.getElementById('tstMsg'), rate = document.getElementById('tstRate');
+  let star = 5;
+  rate.innerHTML = [1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-label="${n} bintang" data-n="${n}">★</button>`).join('');
+  function paint(){ rate.querySelectorAll('button').forEach(b=>b.classList.toggle('on', +b.dataset.n <= star)); }
+  rate.onclick = e=>{ const b = e.target.closest('button'); if(b){ star = +b.dataset.n; paint(); } }; paint();
+  const open = ()=>{ M.hidden = false; document.body.style.overflow = 'hidden'; msg.textContent=''; msg.className='tmsg'; F.nama.focus(); };
+  const close = ()=>{ M.hidden = true; document.body.style.overflow = ''; };
+  document.getElementById('tstOpen').onclick = open;
+  document.getElementById('tstX').onclick = close;
+  M.addEventListener('click', e=>{ if(e.target === M) close(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !M.hidden) close(); });
+  const say = (t,c)=>{ msg.textContent = t; msg.className = 'tmsg ' + (c||''); };
+  function shrink(file){ return new Promise((ok,no)=>{
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = ()=>{ const k = Math.min(1, 1400/Math.max(img.width,img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u); c.toBlob(b=>b?ok(b):no(new Error('gagal')),'image/jpeg',.82); };
+    img.onerror = ()=>no(new Error('Foto tidak dapat dibaca.')); img.src = u; }); }
+  F.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(F.situs.value) return;                                   // jebakan bot
+    const nama = F.nama.value.trim(), isi = F.isi.value.trim(), f = F.media.files[0];
+    if(nama.length < 2) return say('Nama minimal 2 huruf.','err');
+    if(isi.length < 10) return say('Ulasan minimal 10 karakter.','err');
+    if(!F.setuju.checked) return say('Mohon centang persetujuan tampil.','err');
+    let log = []; try{ log = JSON.parse(localStorage.getItem('pptq_ulasan')||'[]').filter(t=>Date.now()-t < 864e5); }catch(_){}
+    if(log.length >= 3) return say('Anda sudah mengirim beberapa ulasan hari ini. Silakan coba lagi besok.','err');
+    if(f && f.type.startsWith('video/') && f.size > 25*1024*1024) return say('Ukuran video maksimal 25 MB.','err');
+    const btn = document.getElementById('tstSend'); btn.disabled = true; say('Mengirim…');
+    try{
+      let url = null, tipe = null;
+      if(f){
+        const vid = f.type.startsWith('video/'); tipe = vid ? 'video' : 'foto';
+        const body = vid ? f : await shrink(f);
+        const ext = vid ? (f.type.split('/')[1].replace('quicktime','mov')) : 'jpg';
+        const path = 'kiriman/' + Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
+        const up = await sb.storage.from('media-website').upload(path, body, {contentType: vid ? f.type : 'image/jpeg'});
+        if(up.error) throw up.error;
+        url = sb.storage.from('media-website').getPublicUrl(path).data.publicUrl;
+      }
+      const {error} = await sb.from('testimoni').insert({nama, peran:F.peran.value, bintang:star, isi, media_url:url, media_tipe:tipe, status:'menunggu'});
+      if(error) throw error;
+      log.push(Date.now()); try{ localStorage.setItem('pptq_ulasan', JSON.stringify(log)); }catch(_){}
+      F.reset(); star = 5; paint();
+      say('Terima kasih! Ulasan Anda sudah kami terima dan akan tampil setelah disetujui admin.','ok');
+      setTimeout(close, 3200);
+    }catch(err){ console.error(err); say('Maaf, ulasan belum terkirim. Coba lagi sebentar lagi.','err'); }
+    btn.disabled = false;
+  });
+})();
+loadTestimoni();
+loadPostingan();
+async function loadEkskul(){
+  const box=document.getElementById('ekskul'), g=document.getElementById('ekG'); if(!box||!g) return;
+  try{
+    const {data,error}=await sb.from('ekstrakurikuler').select('*').eq('status','published').order('urutan');
+    if(error||!data||!data.length) return;
+    g.innerHTML=data.map(e=>`<div class="ek"><div class="ek-i">${e.foto_url?`<img src="${esc(e.foto_url)}" alt="${esc(e.nama)}" loading="lazy">`:esc((e.nama||'?').trim().charAt(0).toUpperCase())}</div><b>${esc(e.nama)}</b>${e.deskripsi?`<small>${esc(e.deskripsi)}</small>`:''}</div>`).join('');
+    box.hidden=false;
+  }catch(_){}
+}
+loadPengaturan(); loadProgram(); loadEkskul(); loadKegiatan(); loadPpdbLine(); loadGaleriMini(); loadBerita(); loadInstagramEmbeds('igGridHome', 6);
+
+</script>
 </body>
 </html>
